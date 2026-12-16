@@ -28,7 +28,8 @@ final class ByterTest extends TestCase
         ];
     }
 
-    public function testBiteThrowsWhenThereIsNotEnoughData(): void
+    #[DataProvider('dataBiteThrowsWhenThereIsNotEnoughData')]
+    public function testBiteThrowsWhenThereIsNotEnoughData(bool $positive): void
     {
         self::expectException(Exception\ByterCouldNotBiteData::class);
 
@@ -36,8 +37,16 @@ final class ByterTest extends TestCase
         $byter = new Byter();
         $byter->bite(
             $data,
-            $byter->size($data) + 1,
+            ($byter->size($data) + 1) * ($positive ? 1 : -1),
         );
+    }
+
+    public static function dataBiteThrowsWhenThereIsNotEnoughData(): array
+    {
+        return [
+            'positive size' => [true],
+            'negative size' => [false],
+        ];
     }
 
     public function testUnbitesBites(): void

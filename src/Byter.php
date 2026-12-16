@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary;
 
-use PetrKnap\Shorts\HasRequirements;
-use RuntimeException;
+use PetrKnap\HasRequirements\HasRequirements;
 
 final class Byter
 {
@@ -36,9 +35,7 @@ final class Byter
         $bites = [];
         foreach ([$size1, ...$sizeN] as $size) {
             if (abs($size) > $this->size($remains)) {
-                throw new Exception\ByterCouldNotBiteData(__METHOD__, $data, new RuntimeException(
-                    'Remains are smaller than bite',
-                ));
+                throw new Exception\ByterCouldNotBiteData($remains, reason: sprintf('Remaining %%s is smaller than %d bytes', abs($size)));
             }
             $bite = mb_strcut($remains, 0, $size, encoding: self::ENCODING);
             $remains = mb_strcut($remains, $size, encoding: self::ENCODING);

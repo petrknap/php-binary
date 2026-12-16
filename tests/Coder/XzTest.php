@@ -40,4 +40,21 @@ final class XzTest extends CoderTestCase
             ),
         );
     }
+
+    #[DataProvider('dataDecodeThrows')]
+    public function testDecodeThrows(string $data): void
+    {
+        self::expectException(Exception\CoderCouldNotDecodeData::class);
+
+        (new Xz())->decode(
+            $data,
+        );
+    }
+
+    public static function dataDecodeThrows(): array
+    {
+        return [
+            'wrong data' => ['?'],
+        ];
+    }
 }

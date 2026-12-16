@@ -18,7 +18,7 @@ abstract class Coder implements CoderInterface
         } catch (Exception\CoderCouldNotEncodeData $exception) {
             throw $exception;
         } catch (Throwable $reason) {
-            throw new Exception\CoderCouldNotEncodeData(__METHOD__, $decoded, $reason);
+            throw new Exception\CoderCouldNotEncodeData($decoded, previous: $reason);
         }
     }
 
@@ -29,7 +29,7 @@ abstract class Coder implements CoderInterface
         } catch (Exception\CoderCouldNotDecodeData $exception) {
             throw $exception;
         } catch (Throwable $reason) {
-            throw new Exception\CoderCouldNotDecodeData(__METHOD__, $encoded, $reason);
+            throw new Exception\CoderCouldNotDecodeData($encoded, previous: $reason);
         }
     }
 

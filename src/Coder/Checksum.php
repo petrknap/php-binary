@@ -47,9 +47,12 @@ final class Checksum extends Coder
     protected function doDecode(string $encoded): string
     {
         $checksumLength = $this->byter->size(hash($this->algorithm, '', binary: true));
-        [,$decoded] = $this->byter->bite($encoded, -$checksumLength);
+        [, $decoded] = $this->byter->bite($encoded, -$checksumLength);
         if ($this->doEncode($decoded) !== $encoded) {
-            throw new Exception\CoderCouldNotDecodeData(__METHOD__, $encoded);
+            throw new Exception\CoderCouldNotDecodeData($encoded, reason: sprintf(
+                '%%s contains wrong %s checksum',
+                $this->algorithm,
+            ));
         }
         return $decoded;
     }

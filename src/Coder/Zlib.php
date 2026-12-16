@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Coder;
 
-use PetrKnap\Optional\OptionalString;
-use PetrKnap\Shorts\HasRequirements;
+use PetrKnap\HasRequirements\HasRequirements;
+use PetrKnap\Optional\Optional;
 
 /**
  * @see zlib_encode()
@@ -54,8 +54,12 @@ final class Zlib extends Coder
         if ($this->level !== null) {
             $encodeArgs['level'] = $this->level;
         }
-        return OptionalString::ofFalsable(zlib_encode(...$encodeArgs))->orElseThrow(
-            static fn () => new Exception\CoderCouldNotEncodeData(__METHOD__, $decoded),
+        return Optional::ofFalsable(zlib_encode(...$encodeArgs))->orElseThrow(
+            fn () => new Exception\CoderCouldNotEncodeData($decoded, reason: sprintf(
+                'zlib_encode(data: %%s, encoding: %d, level: %s) failed',
+                $this->encoding,
+                $this->level ?? 'null',
+            )),
         );
     }
 
@@ -67,8 +71,11 @@ final class Zlib extends Coder
         if ($this->maxLength !== null) {
             $decodeArgs['max_length'] = $this->maxLength;
         }
-        return OptionalString::ofFalsable(zlib_decode(...$decodeArgs))->orElseThrow(
-            static fn () => new Exception\CoderCouldNotDecodeData(__METHOD__, $encoded),
+        return Optional::ofFalsable(zlib_decode(...$decodeArgs))->orElseThrow(
+            fn () => new Exception\CoderCouldNotDecodeData($encoded, reason: sprintf(
+                'zlib_decode(data: %%s, max_length: %s) failed',
+                $this->maxLength ?? 'null',
+            )),
         );
     }
 }
