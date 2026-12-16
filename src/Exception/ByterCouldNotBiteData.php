@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Exception;
 
-use PetrKnap\Shorts\Exception\CouldNotProcessData;
+use PetrKnap\ExceptionHelpers\WrapsData;
 
-/**
- * @extends CouldNotProcessData<string>
- */
-final class ByterCouldNotBiteData extends CouldNotProcessData implements ByterException
+final class ByterCouldNotBiteData extends \RuntimeException implements ByterException
 {
+    /** @use WrapsData<string> */
+    use WrapsData;
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Coder;
 
-use PetrKnap\Optional\OptionalString;
+use PetrKnap\Optional\Optional;
 
 /**
  * @see bin2hex()
@@ -19,8 +19,8 @@ final class Hex extends Coder
 
     protected function doDecode(string $encoded): string
     {
-        return OptionalString::ofFalsable(hex2bin($encoded))->orElseThrow(
-            static fn () => new Exception\CoderCouldNotDecodeData(__METHOD__, $encoded),
+        return Optional::ofFalsable(hex2bin($encoded))->orElseThrow(
+            static fn () => new Exception\CoderCouldNotDecodeData($encoded, reason: 'hex2bin(%s) failed'),
         );
     }
 }
