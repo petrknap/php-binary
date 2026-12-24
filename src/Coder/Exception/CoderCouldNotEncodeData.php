@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Coder\Exception;
 
-use PetrKnap\Shorts\Exception\CouldNotProcessData;
+use PetrKnap\ExceptionHelpers\WrapsData;
 
-/**
- * @extends CouldNotProcessData<string>
- */
-final class CoderCouldNotEncodeData extends CouldNotProcessData implements CoderException
+final class CoderCouldNotEncodeData extends \RuntimeException implements CoderException
 {
+    /** @use WrapsData<string> */
+    use WrapsData;
 }

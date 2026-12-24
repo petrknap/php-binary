@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Serializer\Exception;
 
-use PetrKnap\Shorts\Exception\CouldNotProcessData;
+use PetrKnap\ExceptionHelpers\WrapsData;
 
-/**
- * @extends CouldNotProcessData<string>
- */
-final class SerializerCouldNotUnserializeData extends CouldNotProcessData implements SerializerException
+final class SerializerCouldNotUnserializeData extends \RuntimeException implements SerializerException
 {
+    /** @use WrapsData<string> */
+    use WrapsData;
 }

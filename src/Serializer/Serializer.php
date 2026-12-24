@@ -18,7 +18,7 @@ abstract class Serializer implements SerializerInterface
         } catch (Exception\SerializerCouldNotSerializeData $exception) {
             throw $exception;
         } catch (Throwable $reason) {
-            throw new Exception\SerializerCouldNotSerializeData(__METHOD__, $serializable, $reason);
+            throw new Exception\SerializerCouldNotSerializeData($serializable, previous: $reason);
         }
     }
 
@@ -29,7 +29,7 @@ abstract class Serializer implements SerializerInterface
         } catch (Exception\SerializerCouldNotUnserializeData $exception) {
             throw $exception;
         } catch (Throwable $reason) {
-            throw new Exception\SerializerCouldNotUnserializeData(__METHOD__, $serialized, $reason);
+            throw new Exception\SerializerCouldNotUnserializeData($serialized, previous: $reason);
         }
     }
 

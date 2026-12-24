@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Coder;
 
-use PetrKnap\Shorts\Exception\MissingRequirement;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ZlibTest extends CoderTestCase

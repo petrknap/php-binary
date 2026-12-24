@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace PetrKnap\Binary\Coder;
 
-use PetrKnap\Optional\OptionalString;
+use PetrKnap\Optional\Optional;
 
 /**
  * @see base64_encode()
@@ -36,11 +36,11 @@ final class Base64 extends Coder
 
     protected function doDecode(string $encoded): string
     {
-        return OptionalString::ofFalsable(base64_decode(
+        return Optional::ofFalsable(base64_decode(
             str_replace(self::URL_REPLACE_TABLE[1], self::URL_REPLACE_TABLE[0], $encoded),
             strict: true,
         ))->orElseThrow(
-            static fn () => new Exception\CoderCouldNotDecodeData(__METHOD__, $encoded),
+            static fn () => new Exception\CoderCouldNotDecodeData($encoded, reason: 'base64_decode(%s) failed'),
         );
     }
 }
