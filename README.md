@@ -67,9 +67,11 @@ namespace PetrKnap\Binary;
 
 $data = base64_decode('hmlpFnFwbchsoQARSibVpfbWVfuwAHLbGxjFl9eC8fiGaWkWcXBtyGyhABFKJtWl9tZV+7AActsbGMWX14Lx+A==');
 $sha1 = sha1($data, binary: true);
+$sha1Size = Binary::size($sha1);
 $md5 = md5($data, binary: true);
+$md5Size = Binary::size($md5);
 $unbitten = Binary::unbite($sha1, $md5, $data);
-[$sha1Bite, $md5Bite, $dataBite] = Binary::bite($unbitten, 20, 16);
+[$sha1Bite, $md5Bite, $dataBite] = Binary::bite($unbitten, $sha1Size, $md5Size);
 
 printf(
     'Hashes and data was unbitten into `%s` %s.',
