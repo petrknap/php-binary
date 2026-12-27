@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace PetrKnap\Binary;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
 final class ByterTest extends TestCase
 {
@@ -29,21 +28,30 @@ final class ByterTest extends TestCase
         ];
     }
 
-    public function testBiteThrowsWhenThereIsNotEnoughData(): void
+    #[DataProvider('dataBiteThrowsWhenThereIsNotEnoughData')]
+    public function testBiteThrowsWhenThereIsNotEnoughData(bool $positive): void
     {
-        self::expectException(Exception\CouldNotBiteData::class);
+        self::expectException(Exception\ByterCouldNotBiteData::class);
 
         $data = self::getData();
         $byter = new Byter();
         $byter->bite(
             $data,
-            $byter->size($data) + 1,
+            ($byter->size($data) + 1) * ($positive ? 1 : -1),
         );
+    }
+
+    public static function dataBiteThrowsWhenThereIsNotEnoughData(): array
+    {
+        return [
+            'positive size' => [true],
+            'negative size' => [false],
+        ];
     }
 
     public function testUnbitesBites(): void
     {
-        self::assertSame(
+        self::assertBinarySame(
             self::getData(),
             (new Byter())->unbite(hex2bin('0102'), hex2bin('030405')),
         );
