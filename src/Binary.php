@@ -54,6 +54,14 @@ final class Binary
     }
 
     /**
+     * @see Byter::size()
+     */
+    public static function size(string $data): int
+    {
+        return self::byter()->size($data);
+    }
+
+    /**
      * @see Byter::unbite()
      */
     public static function unbite(string $bite1, string ...$biteN): string
