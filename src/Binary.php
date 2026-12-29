@@ -21,7 +21,7 @@ final class Binary
      */
     public static function serialize(mixed $data): string
     {
-        return self::serializer()->serialize(serializable: $data);
+        return (new Serializer())->serialize(serializable: $data);
     }
 
     /**
@@ -29,7 +29,7 @@ final class Binary
      */
     public static function unserialize(string $data): mixed
     {
-        return self::serializer()->unserialize(serialized: $data);
+        return (new Serializer())->unserialize(serialized: $data);
     }
 
     /**
@@ -50,7 +50,7 @@ final class Binary
      */
     public static function bite(string $data, int $size1, int ...$sizeN): array
     {
-        return self::byter()->bite($data, $size1, ...$sizeN);
+        return (new Byter())->bite($data, $size1, ...$sizeN);
     }
 
     /**
@@ -58,7 +58,7 @@ final class Binary
      */
     public static function size(string $data): int
     {
-        return self::byter()->size($data);
+        return (new Byter())->size($data);
     }
 
     /**
@@ -66,18 +66,6 @@ final class Binary
      */
     public static function unbite(string $bite1, string ...$biteN): string
     {
-        return self::byter()->unbite($bite1, ...$biteN);
-    }
-
-    private static function serializer(): Serializer
-    {
-        static $serializer;
-        return $serializer ??= new Serializer();
-    }
-
-    private static function byter(): Byter
-    {
-        static $byter;
-        return $byter ??= new Byter();
+        return (new Byter())->unbite($bite1, ...$biteN);
     }
 }
