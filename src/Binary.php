@@ -6,32 +6,6 @@ namespace PetrKnap\Binary;
 
 final class Binary
 {
-    public static function encode(string $data): Encoder
-    {
-        return new Encoder($data);
-    }
-
-    public static function decode(string $data): Decoder
-    {
-        return new Decoder($data);
-    }
-
-    /**
-     * @see Serializer::serialize()
-     */
-    public static function serialize(mixed $data): string
-    {
-        return (new Serializer())->serialize(serializable: $data);
-    }
-
-    /**
-     * @see Serializer::unserialize()
-     */
-    public static function unserialize(string $data): mixed
-    {
-        return (new Serializer())->unserialize(serialized: $data);
-    }
-
     /**
      * @see Serializer\OneWaySelfSerializerInterface::toBinary()
      */
@@ -43,6 +17,7 @@ final class Binary
         return $data;
     }
 
+    #region Byter
     /**
      * @see Byter::bite()
      *
@@ -68,4 +43,35 @@ final class Binary
     {
         return (new Byter())->unbite($bite1, ...$biteN);
     }
+    #endregion
+
+    #region Coder
+    public static function decode(string $data): Decoder
+    {
+        return new Decoder($data);
+    }
+
+    public static function encode(string $data): Encoder
+    {
+        return new Encoder($data);
+    }
+    #endregion
+
+    #region Serializer
+    /**
+     * @see Serializer::serialize()
+     */
+    public static function serialize(mixed $data): string
+    {
+        return (new Serializer())->serialize(serializable: $data);
+    }
+
+    /**
+     * @see Serializer::unserialize()
+     */
+    public static function unserialize(string $data): mixed
+    {
+        return (new Serializer())->unserialize(serialized: $data);
+    }
+    #endregion
 }
